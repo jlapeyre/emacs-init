@@ -1,5 +1,7 @@
 ;; early-init.el --- Early initialization  -*- lexical-binding: t -*-
 
+(setq load-no-native t)
+
 (defvar my/t0 (current-time))
 (defvar my/startup-log nil)
 (defun my/mark (what)
@@ -129,3 +131,5 @@
 ;; Settings loaded before package manager started. So settings must not use package manager
 ;; This restriction is inentional.
 ;(init-load "settings")
+
+(my/mark "early-init end")
