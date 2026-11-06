@@ -33,14 +33,6 @@
   :ensure t
   :init (marginalia-mode))
 
-;; This does not prevent loading pcomplete on startup
-(use-package pcomplete
-  :commands
-  pcomplete-expand
-  pcomplete-list
-  pcomplete-expand-and-complete
-  pcomplete-continue pcomplete-help)
-
 ;; consult: search and selection commands whose candidates are shown by
 ;; vertico. These replace the helm commands used before.
 ;; C-h b is back to the built-in describe-bindings.
