@@ -80,7 +80,6 @@
                       eimp
                       go-mode
                       lsp-mode
-                      lsp-julia
                       lsp-pyright
                       pdf-tools ; This must be compiled. See my notes in the directory in ./elpa/
                       gmail-message-mode

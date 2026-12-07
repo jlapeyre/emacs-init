@@ -12,22 +12,26 @@
   :commands (julia-repl julia-repl-mode)
   :init (setq vterm-max-scrollback 100000))
 
-(use-package lsp-julia
-  :defer t
-  :init
-  ;; The LanguageServer bundled with lsp-julia pins SymbolServer 7.x, which
-  ;; fails to precompile on Julia 1.13 (KeyError :_apply). Run the server
-  ;; with 1.12 instead of whatever `julia' currently points to.
-  (setq lsp-julia-command "julia-1.12"
-        lsp-julia-default-environment "~/.julia/environments/v1.12"))
-
 (use-package julia-mode
   :defer t
   :ensure t
   :mode ("\\.jl\\'" . julia-mode) ;; associate julia-mode with .jl files
 )
 
+;; Language server: JETLS.jl through Emacs's built-in eglot.
+;; JETLS needs Julia >= 1.12.2. It is a Julia "app", installed (and updated) with
+;;   julia -e 'using Pkg; Pkg.Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="release")'
+;; The app is tied to the Julia version that installed it: rerun that after
+;; changing the default julia. Docs: https://aviatesk.github.io/JETLS.jl/release/
+(defvar my/jetls-program (expand-file-name "~/.julia/bin/jetls"))
+
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs
+               `(((julia-mode :language-id "julia")
+                  (julia-ts-mode :language-id "julia"))
+                 . (,my/jetls-program "serve" "--socket" :autoport))))
+
 (add-hook 'julia-mode-hook
           (lambda ()
-            (require 'lsp-julia)   ;; ensure client is registered
-            (lsp-deferred)))
+            (when (file-executable-p my/jetls-program)
+              (eglot-ensure))))
