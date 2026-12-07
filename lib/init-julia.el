@@ -13,7 +13,13 @@
   :init (setq vterm-max-scrollback 100000))
 
 (use-package lsp-julia
-  :defer t)
+  :defer t
+  :init
+  ;; The LanguageServer bundled with lsp-julia pins SymbolServer 7.x, which
+  ;; fails to precompile on Julia 1.13 (KeyError :_apply). Run the server
+  ;; with 1.12 instead of whatever `julia' currently points to.
+  (setq lsp-julia-command "julia-1.12"
+        lsp-julia-default-environment "~/.julia/environments/v1.12"))
 
 (use-package julia-mode
   :defer t
