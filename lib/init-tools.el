@@ -68,3 +68,8 @@ instead send `cd DIR' to the most recently used vterm buffer."
   "Like `my/vterm-here', but show the vterm in another window."
   (interactive "P")
   (my/vterm--here #'pop-to-buffer arg))
+
+(bind-key "C-c v" #'my/vterm-here)
+(bind-key "C-c V" #'my/vterm-here-other-window)
+(with-eval-after-load 'dired
+  (bind-key "`" #'my/vterm-here dired-mode-map))
