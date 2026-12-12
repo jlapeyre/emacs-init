@@ -22,7 +22,12 @@
   :ensure t
   :custom
   (completion-styles '(orderless basic))
-  (completion-category-overrides '((file (styles basic partial-completion)))))
+  (completion-category-overrides
+   '((file (styles basic partial-completion))
+     ;; Keep `buffer-list' (most recently used first) order. Without this
+     ;; vertico sorts buffers by minibuffer history, then length, then
+     ;; alphabetically, which breaks toggling with C-x b RET.
+     (buffer (display-sort-function . identity)))))
 
 ;; Remember minibuffer history across restarts. vertico lists recently
 ;; used candidates first, so M-x puts your frequent commands at the top.
