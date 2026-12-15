@@ -43,6 +43,7 @@
 ;; vertico. These replace the helm commands used before.
 ;; C-h b is back to the built-in describe-bindings.
 (use-package consult
+  :ensure t
   :bind (("M-s l" . consult-line) ; lines in this buffer matching input, like occur (M-s o)
          ("C-x b" . consult-buffer)
          ("M-y"   . consult-yank-pop)
