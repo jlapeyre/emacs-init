@@ -1,5 +1,7 @@
 # Data written by packages, collected here by no-littering
 var/
+# Configuration written by packages (no-littering's etc/), per machine
+etc/
 
 # Installed packages and compiled code
 elpa/
