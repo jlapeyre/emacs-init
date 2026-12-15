@@ -47,7 +47,7 @@
 ;;;* Tree-sitter grammars
 ;; Searched before user-emacs-directory/tree-sitter. no-littering adds
 ;; its var/treesit/ too, when treesit.el loads.
-(defconst my/treesit-dir (expand-file-name "tree-sitter/" my/data-dir))
+(defconst my/treesit-dir (expand-file-name "tree-sitter" my/data-dir))
 (defvar treesit-extra-load-path)
 (setq treesit-extra-load-path (list my/treesit-dir))
 ;; Default directory offered by M-x treesit-install-language-grammar, and
