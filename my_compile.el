@@ -14,9 +14,12 @@
                                    (directory-files-recursively
                                     (expand-file-name dir here) "\\.el\\'"))
                                  '("lib" "lisp" "mylisp")))))
-  ;; In batch mode packages are not activated, and their macros are
+  ;; In batch mode early-init.el is not loaded and packages are not
+  ;; activated. Load the directory settings (package-user-dir, eln cache,
+  ;; no-littering's var/), then activate the packages, whose macros are
   ;; needed to compile the files that use them.
   (when noninteractive
+    (load (expand-file-name "lib/init-dirs" here) nil t)
     (package-activate-all))
   ;; Some files in lisp/ require others there.
   (dolist (dir (cons (expand-file-name "lisp" here)
