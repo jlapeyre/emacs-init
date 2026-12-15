@@ -11,7 +11,7 @@
 ;; C-u with a zoom command toggles between buffer and frame zooming
 ;; (option `zoom-frame/buffer').
 (use-package zoom-frm
-  :load-path "~/.emacs.d/lisp/zoom-frm"
+  :load-path "lisp/zoom-frm"
   :commands (zoom-in/out zoom-in zoom-out)
   :bind (("C-x C-+" . zoom-in/out)
          ("C-x C--" . zoom-in/out)

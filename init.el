@@ -10,9 +10,9 @@
 
 ;;;* Load path
 ;; Vendored code
-(add-to-list 'load-path "~/.emacs.d/lisp/")
+(add-to-list 'load-path (locate-user-emacs-file "lisp/"))
 ;; Handwritten, or copied, code
-(add-to-list 'load-path "~/.emacs.d/mylisp/")
+(add-to-list 'load-path (locate-user-emacs-file "mylisp/"))
 
 ;;;* Configuration
 ;; init-packages comes first: the package list, use-package, and

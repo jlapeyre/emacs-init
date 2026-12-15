@@ -10,7 +10,7 @@
 (defun my-dired+-boot (&rest _)
   (advice-remove 'dired #'my-dired+-boot)
   (advice-remove 'dired-noselect #'my-dired+-boot)
-  (add-to-list 'load-path "~/.emacs.d/lisp/dired+")
+  (add-to-list 'load-path (locate-user-emacs-file "lisp/dired+"))
   (setq dired-dwim-target t)
   (setq diredp-hide-details-initially-flag nil)
   (require 'dired+))
