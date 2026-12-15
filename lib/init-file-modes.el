@@ -51,6 +51,24 @@
 (add-to-list 'auto-mode-alist '("\\.qasm$" . openqasm3-mode))
 
 ;; Autoload the mode only when opening .typ files
-(autoload 'typst-ts-mode "typst-ts-mode" "Major mode for Typst files." t)
-;; Associate .typ files with typst-ts-mode
-(add-to-list 'auto-mode-alist '("\\.typ$" . typst-ts-mode))
+;; (autoload 'typst-ts-mode "typst-ts-mode" "Major mode for Typst files." t)
+;; ;; Associate .typ files with typst-ts-mode
+;; (add-to-list 'auto-mode-alist '("\\.typ$" . typst-ts-mode))
+
+(use-package typst-ts-mode
+  :ensure t
+  :mode "\\.typ\\'"
+  :config
+  (add-to-list 'treesit-language-source-alist
+               '(typst "https://github.com/uben0/tree-sitter-typst"))
+  ;; Build the grammar automatically the first time
+  (unless (treesit-language-available-p 'typst)
+    (treesit-install-language-grammar 'typst)))
+
+;; QCDL is decorated Python
+(add-to-list 'auto-mode-alist '("\\.qcdl\\'" . python-mode))
+
+;; Optional: LSP via eglot + tinymist
+(with-eval-after-load 'eglot
+  (add-to-list 'eglot-server-programs '(typst-ts-mode . ("tinymist"))))
+(add-hook 'typst-ts-mode-hook #'eglot-ensure)

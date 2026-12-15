@@ -131,3 +131,5 @@
 ;; Settings loaded before package manager started. So settings must not use package manager
 ;; This restriction is inentional.
 ;(init-load "settings")
+
+(my/mark "early-init end")

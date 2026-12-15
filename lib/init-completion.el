@@ -39,20 +39,18 @@
   :ensure t
   :init (marginalia-mode))
 
-;; This does not prevent loading pcomplete on startup
-(use-package pcomplete
-  :commands
-  pcomplete-expand
-  pcomplete-list
-  pcomplete-expand-and-complete
-  pcomplete-continue pcomplete-help)
-
 ;; consult: search and selection commands whose candidates are shown by
 ;; vertico. These replace the helm commands used before.
 ;; C-h b is back to the built-in describe-bindings.
 (use-package consult
-  :bind (("M-y" . consult-yank-pop)  ; browse the kill ring
-         ("M-s l" . consult-line))) ; lines in this buffer matching input, like occur (M-s o)
+  :bind (("M-s l" . consult-line) ; lines in this buffer matching input, like occur (M-s o)
+         ("C-x b" . consult-buffer)
+         ("M-y"   . consult-yank-pop)
+         ("M-g g" . consult-goto-line)
+         ("M-g i" . consult-imenu)
+         ("M-g o" . consult-outline)
+         ("M-g m" . consult-mark)
+         ("M-s r" . consult-ripgrep)))
 
 ;; In-buffer completion popup
 (use-package corfu
