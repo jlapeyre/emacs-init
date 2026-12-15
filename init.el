@@ -13,7 +13,6 @@
 (add-to-list 'load-path "~/.emacs.d/lisp/")
 ;; Handwritten, or copied, code
 (add-to-list 'load-path "~/.emacs.d/mylisp/")
-(add-to-list 'load-path "~/github/meow_king/typst-ts-mode")
 
 ;;;* Configuration
 ;; init-packages comes first: the package list, use-package, and
