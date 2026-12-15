@@ -81,6 +81,12 @@
 ;; editing without recompiling, see my_compile.el).
 (setq load-prefer-newer t)
 
+;; Packages, state and caches live in the XDG base directories, outside
+;; this repo: sets my/data-dir, my/state-dir, my/cache-dir,
+;; package-user-dir, no-littering-var-directory and the eln cache. See
+;; lib/init-dirs.el.
+(load (locate-user-emacs-file "lib/init-dirs") nil t)
+
 ;; System (linux os) package manager sometimes installs autoload code
 ;; in /usr/share/emacs/site-lisp. All of these are loaded by default
 ;; The following disables loading code in site-lisp. So if I want
@@ -94,11 +100,11 @@
 ;; deleting packages with package.el.
 ;; Set this to nil to switch quickstart off. After switching it back on,
 ;; run M-x package-quickstart-refresh, since the file may be stale.
-;; The path matches what no-littering sets, which loads too late for this.
+;; The file is in my/data-dir, next to the packages it is made from.
 (defvar my/package-quickstart t)
 (when my/package-quickstart
   (setq package-quickstart t
-        package-quickstart-file (locate-user-emacs-file "var/package-quickstart.el")))
+        package-quickstart-file my/package-quickstart-file))
 
 (defun init-load (name)
   (let* ((file (locate-user-emacs-file (format "lib/%s" name)))
