@@ -13,6 +13,8 @@
 ;;   my/cache-dir  native-comp .eln files
 ;;
 ;; no-littering's etc/ stays in user-emacs-directory (git-ignored).
+;; scripts/migrate-to-xdg.sh moves the data of the old layout (elpa/,
+;; var/, eln-cache/ in user-emacs-directory) to these directories.
 ;;
 ;; Loaded by early-init.el, before packages are activated, and by
 ;; my_compile.el, which runs in batch mode without early-init.el.
