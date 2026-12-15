@@ -43,3 +43,6 @@ smex-items
 tramp
 transient/
 url/
+
+# Agent work notes, local only
+agentwork/
