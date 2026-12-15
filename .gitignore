@@ -1,7 +1,11 @@
-# Data written by packages, collected here by no-littering
+# Data written by packages, collected by no-littering. Its var/ is now in
+# the XDG state directory (lib/init-dirs.el); kept here as a safety net.
 var/
+# Configuration written by packages (no-littering's etc/), per machine
+etc/
 
-# Installed packages and compiled code
+# Installed packages and compiled code. elpa/, eln-cache/ and tree-sitter/
+# are now in the XDG data and cache directories (lib/init-dirs.el).
 elpa/
 eln-cache/
 tree-sitter/

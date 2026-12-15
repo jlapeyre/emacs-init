@@ -10,9 +10,9 @@
 
 ;;;* Load path
 ;; Vendored code
-(add-to-list 'load-path "~/.emacs.d/lisp/")
+(add-to-list 'load-path (locate-user-emacs-file "lisp/"))
 ;; Handwritten, or copied, code
-(add-to-list 'load-path "~/.emacs.d/mylisp/")
+(add-to-list 'load-path (locate-user-emacs-file "mylisp/"))
 
 ;;;* Configuration
 ;; init-packages comes first: the package list, use-package, and
@@ -33,7 +33,8 @@
 (init-load "init-tools")       ; vterm, magit
 (init-load "init-utils")       ; my own commands: insert-date, sorting, ...
 
-;; Settings are made in code. Anything saved with Customize goes in var/,
-;; which is not under version control; move it into code if it is worth keeping.
-(setq custom-file (locate-user-emacs-file "var/custom.el"))
+;; Settings are made in code. Anything saved with Customize goes in the
+;; state directory (lib/init-dirs.el), which is not under version control;
+;; move it into code if it is worth keeping.
+(setq custom-file (expand-file-name "custom.el" my/state-dir))
 (load custom-file t t)

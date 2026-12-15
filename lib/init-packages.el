@@ -22,10 +22,16 @@
 (require 'bind-key)
 
 ;; Put files written by packages in var/ and etc/ rather than the top level
-;; of user-emacs-directory. Load before anything that reads those paths.
+;; of user-emacs-directory. var/ is no-littering-var-directory, set to
+;; my/state-dir in lib/init-dirs.el. Load before anything that reads
+;; those paths.
 ;; noerror: on first startup it is not yet installed.
 (require 'no-littering nil t)
+;; no-littering points this at its var/; keep it where early-init.el read
+;; it (my/data-dir), so that package installs refresh the same file.
+(setq package-quickstart-file my/package-quickstart-file)
 ;; Also put backup (foo~) and auto-save (#foo#) files under var/
+;; (var/backup/, var/auto-save/)
 (when (fboundp 'no-littering-theme-backups)
   (no-littering-theme-backups))
 

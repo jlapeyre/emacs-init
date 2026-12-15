@@ -61,9 +61,10 @@
   :config
   (add-to-list 'treesit-language-source-alist
                '(typst "https://github.com/uben0/tree-sitter-typst"))
-  ;; Build the grammar automatically the first time
+  ;; Build the grammar automatically the first time, into my/data-dir
+  ;; (lib/init-dirs.el), which is on treesit-extra-load-path
   (unless (treesit-language-available-p 'typst)
-    (treesit-install-language-grammar 'typst)))
+    (treesit-install-language-grammar 'typst my/treesit-dir)))
 
 ;; QCDL is decorated Python
 (add-to-list 'auto-mode-alist '("\\.qcdl\\'" . python-mode))
