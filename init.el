@@ -33,7 +33,8 @@
 (init-load "init-tools")       ; vterm, magit
 (init-load "init-utils")       ; my own commands: insert-date, sorting, ...
 
-;; Settings are made in code. Anything saved with Customize goes in var/,
-;; which is not under version control; move it into code if it is worth keeping.
-(setq custom-file (locate-user-emacs-file "var/custom.el"))
+;; Settings are made in code. Anything saved with Customize goes in the
+;; state directory (lib/init-dirs.el), which is not under version control;
+;; move it into code if it is worth keeping.
+(setq custom-file (expand-file-name "custom.el" my/state-dir))
 (load custom-file t t)
