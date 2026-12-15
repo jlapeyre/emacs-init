@@ -65,6 +65,9 @@
   (unless (treesit-language-available-p 'typst)
     (treesit-install-language-grammar 'typst)))
 
+;; QCDL is decorated Python
+(add-to-list 'auto-mode-alist '("\\.qcdl\\'" . python-mode))
+
 ;; Optional: LSP via eglot + tinymist
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs '(typst-ts-mode . ("tinymist"))))
