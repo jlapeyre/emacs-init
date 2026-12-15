@@ -85,15 +85,47 @@
 (bind-key "C-a" #'back-to-indentation)
 
 
-;; TODO bind to something useful
+;; C-z suspends Emacs in a text terminal (resume it with fg in the shell),
+;; and does nothing in a GUI frame, where `suspend-frame' would iconify it.
+;; Key bindings are global, and one Emacs (a daemon) can have GUI and
+;; text-terminal frames at once, so the frame is checked at each C-z.
+(defun my/suspend-frame-if-tty ()
+  "Suspend the selected frame if it is on a text terminal.
+Do nothing in a GUI frame."
+  (interactive)
+  (unless (display-graphic-p)
+    (suspend-frame)))
+
+;; TODO bind C-x C-z to something useful
 (bind-key "C-x C-z" nil) ; (was suspend-frame)
-(bind-key "C-z" nil) ; (was suspend-frame), maybe still useful in termial emacs
+(bind-key "C-z" #'my/suspend-frame-if-tty) ; (was suspend-frame)
 
 ;; Theme
+;; On a text terminal, "#000000" is drawn in the terminal's palette color 0,
+;; which is often dark gray (it is in Ghostty). With 256 colors Emacs maps
+;; it to "black", color 0. With 24-bit color Emacs sends a color whose
+;; value is 0-7 as palette color 0-7, and "#000000" is 0. So text-terminal
+;; frames get a background that is black whatever the palette: color 16 of
+;; the 256-color cube, or #010101 (the nearest color sent as RGB) in 24-bit
+;; color. GUI frames keep "#000000".
+(defun my/tty-black-background (&optional frame)
+  "Give FRAME a black default background, if it is on a text terminal.
+FRAME defaults to the selected frame."
+  (let ((frame (or frame (selected-frame))))
+    (unless (display-graphic-p frame)
+      (pcase (display-color-cells frame)
+        (256 (set-face-background 'default "color-16" frame))
+        (16777216 (set-face-background 'default "#010101" frame))))))
+
 (add-hook 'emacs-startup-hook
           (lambda ()
             (load-theme 'deeper-blue t)
             (set-face-attribute 'default nil :background "#000000")))
+;; Not in `emacs-startup-hook': after that hook, startup sets the faces of
+;; a text-terminal frame again, from the theme and the "#000000" above.
+(add-hook 'window-setup-hook #'my/tty-black-background)
+;; Text-terminal frames made later, e.g. by emacsclient -t
+(add-hook 'after-make-frame-functions #'my/tty-black-background)
 
 ;; Show trailing whitespace and delete trailing whitespace on save
 (set-face-attribute 'trailing-whitespace nil :background "yellow")
