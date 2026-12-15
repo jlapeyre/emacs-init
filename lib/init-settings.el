@@ -85,9 +85,20 @@
 (bind-key "C-a" #'back-to-indentation)
 
 
-;; TODO bind to something useful
+;; C-z suspends Emacs in a text terminal (resume it with fg in the shell),
+;; and does nothing in a GUI frame, where `suspend-frame' would iconify it.
+;; Key bindings are global, and one Emacs (a daemon) can have GUI and
+;; text-terminal frames at once, so the frame is checked at each C-z.
+(defun my/suspend-frame-if-tty ()
+  "Suspend the selected frame if it is on a text terminal.
+Do nothing in a GUI frame."
+  (interactive)
+  (unless (display-graphic-p)
+    (suspend-frame)))
+
+;; TODO bind C-x C-z to something useful
 (bind-key "C-x C-z" nil) ; (was suspend-frame)
-(bind-key "C-z" nil) ; (was suspend-frame), maybe still useful in termial emacs
+(bind-key "C-z" #'my/suspend-frame-if-tty) ; (was suspend-frame)
 
 ;; Theme
 ;; On a text terminal, "#000000" is drawn in the terminal's palette color 0,
