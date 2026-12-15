@@ -16,8 +16,8 @@
 (defun my/log-make-process (orig &rest args)
   (my/mark (format "make-process %S" (plist-get args :command)))
   (apply orig args))
-(advice-add 'call-process :around #'my/log-call-process)
-(advice-add 'make-process :around #'my/log-make-process)
+;; The advice-add calls for these two are below the load of
+;; lib/init-dirs: see the comment there.
 
 (add-hook 'after-init-hook (lambda () (my/mark "after-init done")))
 (add-hook 'emacs-startup-hook (lambda () (my/mark "emacs-startup-hook")))
@@ -86,6 +86,12 @@
 ;; package-user-dir, no-littering-var-directory and the eln cache. See
 ;; lib/init-dirs.el.
 (load (locate-user-emacs-file "lib/init-dirs") nil t)
+
+;; Advising a primitive compiles a native-comp trampoline into the first
+;; eln-cache directory. Before lib/init-dirs redirects the eln cache that
+;; is user-emacs-directory/eln-cache/ (this repo), so advise only now.
+(advice-add 'call-process :around #'my/log-call-process)
+(advice-add 'make-process :around #'my/log-make-process)
 
 ;; System (linux os) package manager sometimes installs autoload code
 ;; in /usr/share/emacs/site-lisp. All of these are loaded by default
