@@ -1,4 +1,3 @@
-
 ;;; init-completion.el --- Minibuffer completion  -*- lexical-binding: t; -*-
 
 ;; Vertical completion list in the minibuffer
