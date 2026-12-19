@@ -29,7 +29,10 @@
 (setq dired-guess-shell-alist-user
       '(("\\.pdf\\'" "nzathura")
         ;; Detached browser preview, output discarded; see `my/markdown-gh-preview'.
-        ("\\.\\(md\\|markdown\\)\\'" "setsid -f gh markdown-preview ? >/dev/null 2>&1")
+        ;; sh backgrounds the server so `!' returns at once; plain sh syntax
+        ;; works under any `shell-file-name', and macOS has no setsid.
+        ("\\.\\(md\\|markdown\\)\\'"
+         "sh -c 'gh markdown-preview \"$1\" >/dev/null 2>&1 &' sh ?")
         ("\\.djvu\\'" "djview")
         ("\\.mp4\\'" "mpv")
         ("\\.sh\\'" "/bin/bash")))

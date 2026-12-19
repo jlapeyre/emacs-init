@@ -51,7 +51,9 @@ when the file changes.  In Dired, `!' then RET does the same; see
     (user-error "Buffer is not visiting a file"))
   (when (buffer-modified-p)
     (save-buffer))
-  (call-process "setsid" nil 0 nil "-f" "gh" "markdown-preview" buffer-file-name))
+  ;; Destination 0 returns at once and starts the server in its own
+  ;; session, so it needs no setsid (which macOS lacks).
+  (call-process "gh" nil 0 nil "markdown-preview" buffer-file-name))
 
 (dolist (pair '(("\\.plt$" . gnuplot-mode) ("\\.gp$" . gnuplot-mode)))
   (add-to-list 'auto-mode-alist pair))
