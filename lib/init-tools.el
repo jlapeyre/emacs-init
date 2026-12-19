@@ -1,10 +1,16 @@
 ;;; init-tools.el --- Terminal, magit  -*- lexical-binding: t; -*-
 
-;; remap C-q, so that C-q C-y sends C-y to the terminal (libvterm)
 (use-package vterm
   :commands vterm
   :ensure t
   :config
+  ;; Kill a vterm buffer without asking whether to kill its shell.
+  ;; `vterm-mode' starts the process before its hook runs.
+  (add-hook 'vterm-mode-hook
+            (lambda ()
+              (when-let* ((proc (get-buffer-process (current-buffer))))
+                (set-process-query-on-exit-flag proc nil))))
+  ;; Remap C-q, so that C-q C-y sends C-y to the terminal (libvterm).
   (define-key vterm-mode-map (kbd "C-q")
     (lambda ()
       (interactive)
