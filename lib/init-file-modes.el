@@ -40,6 +40,19 @@
 (use-package markdown-mode  ;; autoload
   :mode ("\\.md\\'" . markdown-mode))
 
+(defun my/markdown-gh-preview ()
+  "Show the current Markdown file in a browser with `gh markdown-preview'.
+Save the buffer first if it is modified.  The preview server runs
+detached from Emacs, with its output discarded, and reloads the page
+when the file changes.  In Dired, `!' then RET does the same; see
+`dired-guess-shell-alist-user' in init-dired.el."
+  (interactive)
+  (unless buffer-file-name
+    (user-error "Buffer is not visiting a file"))
+  (when (buffer-modified-p)
+    (save-buffer))
+  (call-process "setsid" nil 0 nil "-f" "gh" "markdown-preview" buffer-file-name))
+
 (dolist (pair '(("\\.plt$" . gnuplot-mode) ("\\.gp$" . gnuplot-mode)))
   (add-to-list 'auto-mode-alist pair))
 

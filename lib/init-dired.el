@@ -25,8 +25,11 @@
             (throw 'd t))) nil)
   (my-dired+-boot))
 
+;; `!' on a file offers the matching command as its default; RET runs it.
 (setq dired-guess-shell-alist-user
       '(("\\.pdf\\'" "nzathura")
+        ;; Detached browser preview, output discarded; see `my/markdown-gh-preview'.
+        ("\\.\\(md\\|markdown\\)\\'" "setsid -f gh markdown-preview ? >/dev/null 2>&1")
         ("\\.djvu\\'" "djview")
         ("\\.mp4\\'" "mpv")
         ("\\.sh\\'" "/bin/bash")))
